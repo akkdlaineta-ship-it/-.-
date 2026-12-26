@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ГоМед+ — медицинский центр в Бишкеке</title>
+<meta name="description" content="ГоМед+: УЗИ, гинеколог, эндокринолог, терапевт, детские врачи. Бишкек, ул. Жусупа Абдрахманова, 338. Ежедневно 08:30–19:00.">
+<meta name="theme-color" content="#06204a">
+<style>
+:root{--navy:#06204a;--blue:#0b3d91;--teal:#12b8b0;--mint:#8ff0e6;--ink:#0d1628;--mute:#5d6b82;--bg:#fff;--soft:#f4f7fb;--line:rgba(11,61,145,.1);--sh:0 30px 60px -30px rgba(6,32,74,.28),0 4px 14px rgba(6,32,74,.05)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+section{padding:clamp(72px,10vw,140px) 0;scroll-margin-top:60px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.07;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,62px);font-weight:650}
+h3{font-size:21px;font-weight:620;letter-spacing:-.02em}
+.lead{color:var(--mute);font-size:clamp(17px,1.6vw,20px);max-width:620px;margin-top:18px}
+.head{margin-bottom:56px}
+.grad{background:linear-gradient(100deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 28px;border-radius:99px;font-weight:600;font-size:16px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:linear-gradient(135deg,var(--blue),#0a6fa8 55%,var(--teal));color:#fff;box-shadow:0 16px 30px -12px rgba(11,61,145,.6)}
+.ghost{background:rgba(255,255,255,.65);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.glass{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:var(--sh);border-radius:24px}
+.ph{background:linear-gradient(135deg,#dbe8f7,#bdebe7)}
+/* nav */
+nav{position:fixed;z-index:50;left:0;right:0;top:0;padding-top:env(safe-area-inset-top);transition:.3s}
+nav.on,nav.open{background:rgba(255,255,255,.82);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.03em;color:var(--navy)}
+.logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:#fff;font-style:normal;font-size:24px;line-height:1}
+.logo b{color:var(--teal)}
+.menu{display:flex;gap:26px;font-size:14px;color:var(--mute)}.menu a:hover{color:var(--blue)}
+.nav .btn{min-height:40px;padding:0 20px;font-size:14px}
+.burger{display:none;width:44px;height:44px;font-size:22px}
+/* hero */
+.hero{position:relative;padding:calc(120px + env(safe-area-inset-top)) 0 80px;background:radial-gradient(70% 60% at 85% 15%,rgba(18,184,176,.18),transparent),radial-gradient(60% 60% at 0 0,rgba(11,61,145,.1),transparent),linear-gradient(#fff,var(--soft));overflow:hidden}
+#sonar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,88px);font-weight:700}
+.brand{font-size:clamp(20px,2.2vw,27px);font-weight:700;color:var(--navy);margin-bottom:16px;letter-spacing:-.02em}
+.brand b{color:var(--teal)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.status{display:inline-flex;align-items:center;gap:9px;margin-top:28px;font-size:14px;color:var(--mute)}
+.status i{width:9px;height:9px;border-radius:50%;background:#e0a032;animation:pulse 2s infinite}
+.status.open i{background:#12b86a}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,184,106,.45)}100%{box-shadow:0 0 0 10px transparent}}
+.stage{perspective:1200px}
+.scene{position:relative;transform-style:preserve-3d;transition:transform .2s ease-out}
+.shot{border-radius:36px;overflow:hidden;aspect-ratio:4/4.3;box-shadow:0 60px 90px -45px rgba(6,32,74,.55)}
+.shot img,.fill{width:100%;height:100%;object-fit:cover}
+.float{position:absolute;padding:16px 20px;transform:translateZ(70px);animation:bob 6s ease-in-out infinite;font-size:13px;color:var(--mute);line-height:1.35}
+.float strong{display:block;font-size:25px;color:var(--navy);letter-spacing:-.03em}
+.f1{left:-28px;top:12%}.f2{right:-18px;bottom:9%;animation-delay:-3s}
+@keyframes bob{50%{translate:0 -12px}}
+.note{font-size:12px;color:var(--mute);margin-top:10px;text-align:right}
+/* about */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{padding:30px;border-radius:28px;background:var(--soft);position:relative;overflow:hidden}
+.tile p{color:var(--mute);margin-top:10px;font-size:15px}
+.tile.wide{grid-column:span 2}
+.tile.dark{background:linear-gradient(140deg,var(--navy),var(--blue) 60%,#0d8f9c);color:#fff}.tile.dark p{color:#c9dcf5}
+.num{font-size:clamp(50px,6vw,78px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .3s}
+.tilt:hover{box-shadow:var(--sh)}
+/* cards */
+.soft{background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column}
+.card .img{aspect-ratio:16/11;overflow:hidden}
+.card .img img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:scale(1.07)}
+.card .body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card p{color:var(--mute);font-size:15px;flex:1}
+.link{color:var(--blue);font-weight:600;align-self:flex-start;min-height:32px}
+.link:hover{color:var(--teal)}
+/* prices */
+.tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-bottom:22px}
+.tabs{display:flex;gap:4px;background:var(--soft);padding:5px;border-radius:99px;overflow-x:auto;max-width:100%}
+.tabs button{padding:9px 18px;border-radius:99px;font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap}
+.tabs button.on{background:#fff;color:var(--navy);box-shadow:0 4px 12px rgba(6,32,74,.1)}
+.search{min-height:48px;border:1px solid var(--line);border-radius:99px;padding:0 20px;width:min(280px,100%);font-size:16px}
+.plist{border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--sh)}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:17px 26px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row:hover{background:var(--soft)}
+.row small{display:block;color:var(--mute);font-size:12px}
+.price{font-weight:700;color:var(--navy);text-align:right;white-space:nowrap}
+.price.ask{font-weight:500;color:var(--mute);font-size:13px}
+.mini{padding:8px 16px;border-radius:99px;background:rgba(18,184,176,.12);color:#08756f;font-weight:600;font-size:13px}
+.promo{margin-top:20px;padding:26px 30px;border-radius:28px;background:linear-gradient(120deg,var(--navy),var(--blue),#0e9aa0);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.promo s{opacity:.6}.promo .btn{background:#fff;color:var(--navy)}
+.fine{font-size:13px;color:var(--mute);margin-top:16px}
+/* doctors */
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.doc{border-radius:28px;background:var(--soft);padding:14px 14px 22px;display:flex;flex-direction:column;gap:8px}
+.ava{aspect-ratio:1/1.05;border-radius:20px;overflow:hidden;display:grid;place-items:center;font-size:54px;font-weight:300;color:#fff;background:radial-gradient(80% 80% at 70% 20%,var(--teal),transparent),linear-gradient(150deg,var(--blue),var(--navy))}
+.ava img{width:100%;height:100%;object-fit:cover}
+.doc h3{font-size:18px;padding:6px 8px 0}.doc p,.doc .link{padding:0 8px}
+.doc p{font-size:14px;color:var(--mute)}.doc .role{color:#08756f;font-weight:600}.doc .link{margin-top:auto}
+/* uzi */
+.uzi{background:#041532;color:#fff;overflow:hidden}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.uzi .lead{color:#b4c8e8}.uzi .grad{background-image:linear-gradient(100deg,#7fb2ff,var(--mint))}
+.uzi .shot{aspect-ratio:1/1.05}
+.who{margin-top:30px;padding:24px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.who p{color:#b4c8e8;font-size:15px;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:13px;padding:7px 14px;border-radius:99px;background:rgba(143,240,230,.1);color:var(--mint)}
+.uzi .ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
+.gal button{border-radius:24px;overflow:hidden;position:relative;text-align:left}
+.gal button:first-child{grid-column:span 2;grid-row:span 2}
+.gal button:nth-child(6){grid-column:1/-1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.gal button:hover img{transform:scale(1.06)}
+.gal span{position:absolute;left:12px;bottom:12px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;font-weight:600}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{padding:30px;border-radius:28px;background:#fff;display:flex;flex-direction:column;gap:18px;box-shadow:var(--sh)}
+.rev q{font-size:23px;line-height:1.35;letter-spacing:-.02em;font-weight:500}
+.rev p{font-size:18px}.rev footer{margin-top:auto;font-size:13px;color:var(--mute)}
+/* insta */
+.ig{--ig:linear-gradient(45deg,#f9ce34,#ee2a7b 50%,#6228d7)}
+.phone{max-width:420px;width:100%;margin-inline:auto;border-radius:38px;padding:22px 16px 16px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.prof{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.ring{width:74px;height:74px;border-radius:50%;background:var(--ig);padding:3px;flex:none}
+.ring b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--navy);border:3px solid #fff;color:#fff}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:18px;overflow:hidden}
+.posts a{aspect-ratio:1;position:relative}.posts img{width:100%;height:100%;object-fit:cover}
+.posts span{position:absolute;inset:auto 0 0;padding:14px 6px 5px;font-size:11px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.igbtn{background:var(--ig);color:#fff;margin-top:30px}
+/* contacts */
+.info{display:grid;gap:12px}
+.info>*{padding:20px 24px;border-radius:22px;background:#fff;display:block}
+.info small{display:block;color:var(--mute);font-size:13px}.info strong{font-size:18px;font-weight:600}
+.map{border-radius:30px;overflow:hidden;min-height:460px;box-shadow:var(--sh);background:#e8eef6;display:flex;flex-direction:column}
+.map iframe{flex:1;width:100%;border:0;min-height:420px}
+footer.site{background:var(--navy);color:#a9bcdd;padding:50px 0 calc(50px + env(safe-area-inset-bottom));font-size:14px}
+/* modal + lightbox */
+dialog{max-height:92dvh;overflow:auto;border:0;border-radius:30px;padding:0;width:min(460px,100% - 24px);margin:auto;box-shadow:0 40px 100px rgba(4,21,50,.4);color:var(--ink)}
+dialog::backdrop{background:rgba(4,21,50,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+dialog[open]{animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.form{padding:28px;display:grid;gap:12px}
+.form label{font-size:13px;color:var(--mute);display:grid;gap:5px}
+.form input,.form select{min-height:50px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--soft);font-size:16px;color:var(--ink);width:100%}
+.x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:var(--soft);z-index:2}
+#light{width:min(1000px,100% - 24px);background:#000}#light img{width:100%;max-height:80vh;object-fit:contain}
+.dock{display:none}
+.times{border:0;min-width:0}.times legend{font-size:13px;color:var(--mute);margin-bottom:6px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.slots input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.slots label{display:block;position:relative}
+.slots span{display:grid;place-items:center;min-height:42px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.slots input:checked+span{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff}
+.slots input:focus-visible+span{outline:3px solid var(--teal)}
+.slots input:disabled+span{opacity:.35;cursor:default;text-decoration:line-through}
+.hint{font-size:13px;color:#b4531a}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:1060px){
+.menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;gap:0;padding:8px 24px 20px;font-size:18px;box-shadow:var(--sh);max-height:75vh;overflow:auto}
+nav.open .menu{display:flex}.menu a{padding:11px 0}.burger{display:block}
+.docs{grid-template-columns:repeat(2,1fr)}.cards,.revs{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:780px){
+.hgrid,.split{grid-template-columns:1fr}.bento{grid-template-columns:1fr 1fr}.tile{padding:22px}
+.cards,.revs{grid-template-columns:1fr}.head{margin-bottom:36px}
+.gal{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+.f1{left:-6px}.f2{right:-6px}.float{padding:11px 14px}.float strong{font-size:19px}
+.row{grid-template-columns:1fr auto;padding:16px 18px;gap:8px 14px}.row .mini{grid-column:1/-1;justify-self:start}
+.nav>.btn{display:none}
+.dock{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;position:fixed;z-index:40;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:8px;border-radius:99px}
+.dock .btn{min-height:46px;padding:0 8px;font-size:14px}
+footer.site{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){.bento,.docs{grid-template-columns:1fr}.tile.wide{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap nav">
+<a class="logo" href="#top"><i>+</i><span>ГоМед<b>+</b></span></a>
+<div class="menu"><a href="#about">О клинике</a><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#doctors">Врачи</a><a href="#uzi">УЗИ</a><a href="#gallery">Галерея</a><a href="#reviews">Отзывы</a><a href="#instagram">Instagram</a><a href="#contacts">Контакты</a></div>
+<button class="btn primary" data-book>Записаться</button>
+<button class="burger" id="burger" aria-label="Меню">☰</button>
+</div></nav>
+
+<main id="top">
+<header class="hero">
+<canvas id="sonar" aria-hidden="true"></canvas>
+<div class="wrap hgrid">
+<div>
+<p class="brand">ГоМед<b>+</b> · медицинский центр в Бишкеке</p>
+<h1>Здоровье,<br>видимое <span class="grad">ясно.</span></h1>
+<p class="lead">УЗИ-диагностика и приём врачей на Абдрахманова, 338. Ежедневно, для взрослых и детей.</p>
+<div class="cta"><button class="btn primary" data-book>Записаться</button><a class="btn ghost" href="#prices">Смотреть цены</a></div>
+<p class="status" id="status"><i></i><span>Ежедневно 08:30–19:00</span></p>
+</div>
+<div class="stage">
+<div class="scene" id="scene">
+<div class="shot ph"><img data-img="7108324" data-w="1200" alt="Интерьер современной клиники" fetchpriority="high"></div>
+<div class="float glass f1"><strong>26 лет</strong>стаж врача УЗИ</div>
+<div class="float glass f2"><strong>7 дней</strong>в неделю</div>
+</div>
+<p class="note">Фото иллюстративное</p>
+</div>
+</div>
+</header>
+
+<section id="about"><div class="wrap">
+<div class="head rv"><h2>Всё нужное —<br><span class="grad">в одном месте.</span></h2>
+<p class="lead">ГоМед+ — клиника в Первомайском районе Бишкека. Здесь принимают гинеколог, эндокринолог, терапевт и детские врачи, проводится медицинская диагностика.</p></div>
+<div class="bento">
+<div class="tile dark wide tilt rv"><div class="num">08:30–19:00</div><p>Работаем ежедневно, включая выходные.</p></div>
+<div class="tile tilt rv"><h3>УЗИ высшей категории</h3><p>Диагностику проводит врач высшей квалификационной категории.</p></div>
+<div class="tile tilt rv"><h3>Взрослым и детям</h3><p>Есть детские специалисты, в том числе детский невролог.</p></div>
+<div class="tile tilt rv"><h3>Выезд на дом</h3><p>Условия и стоимость уточняйте по телефону.</p></div>
+<div class="tile tilt rv"><h3>Удобная оплата</h3><p>Наличные, карта, QR-код, перевод и оплата через банк.</p></div>
+<div class="tile wide tilt rv"><h3>Команда</h3><p>Специалисты по УЗИ-диагностике, эндокринологии, гинекологии и психотерапии.</p><a class="link" href="#doctors">Познакомиться с врачами →</a></div>
+</div></div></section>
+
+<section id="services" class="soft"><div class="wrap">
+<div class="head rv"><h2>Услуги</h2><p class="lead">Выберите направление и запишитесь за минуту.</p></div>
+<div class="cards" id="svc"></div>
+<p class="fine">Фотографии услуг иллюстративные.</p>
+</div></section>
+
+<section id="prices"><div class="wrap">
+<div class="head rv"><h2>Прайс-лист</h2><p class="lead">Стоимость в сомах. Окончательную сумму подтвердите при записи.</p></div>
+<div class="cta" style="margin:0 0 22px"><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/c/996706333539">Каталог в WhatsApp ↗</a></div>
+<div class="tools"><div class="tabs" id="tabs"></div><input class="search" id="q" type="search" placeholder="Найти услугу" aria-label="Найти услугу"></div>
+<div class="plist" id="plist"></div>
+<div class="promo rv"><div><h3>Комплекс: УЗИ внутренних органов + щитовидной железы</h3><p><strong>2 000 сом</strong> <s>2 800 сом</s> · акция кабинета dr.Sultanov в 2GIS, уточняйте, действует ли она</p></div><button class="btn" data-book="Комплексное УЗИ">Записаться</button></div>
+<p class="fine">Цены на УЗИ — из прайса dr.Sultanov в 2GIS; приём эндокринолога — по данным odoctor.kg. Проверено 25.12.2026. Не является публичной офертой.</p>
+</div></section>
+
+<section id="doctors" class="soft" style="background:#fff;padding-top:0"><div class="wrap">
+<div class="head rv"><h2>Врачи</h2><p class="lead">Расписание конкретного специалиста уточняйте при записи.</p></div>
+<div class="docs" id="docs"></div>
+</div></section>
+
+<section id="uzi" class="uzi"><div class="wrap split">
+<div class="rv">
+<h2>УЗИ, которому<br><span class="grad">доверяют.</span></h2>
+<p class="lead">Кабинет dr.Sultanov, 1 этаж. Органы брюшной полости, щитовидная железа, почки, суставы, сосуды, скрининг при беременности.</p>
+<div class="who"><h3>Султанов Абдылбакы (Бакыт) Абдырахманович</h3>
+<p>Врач ультразвуковой диагностики высшей категории. Стаж 26 лет. Кыргызская государственная медицинская академия, 1992.</p>
+<div class="chips"><span>Взрослые и дети</span><span>Допплерометрия</span><span>УЗИ суставов</span><span>Скрининг плода</span></div></div>
+<div class="cta"><button class="btn primary" data-book="УЗИ">Записаться на УЗИ</button><a class="btn ghost" href="tel:+996558399218">+996 558 399 218</a></div>
+</div>
+<div class="rv"><div class="shot ph"><img data-img="7089394" data-w="1000" alt="Врач изучает снимки УЗИ"></div><p class="note" style="color:#8aa3cc">Фото иллюстративное</p></div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+<div class="head rv"><h2>Галерея</h2><p class="lead">Пространство и оборудование. Сейчас показаны иллюстративные снимки, фотографии самой клиники смотрите в 2GIS.</p>
+<div class="cta"><a class="btn ghost" target="_blank" rel="noopener" href="https://2gis.kg/bishkek/gallery/firm/70000001115916345">Реальные фото ГоМед+ в 2GIS ↗</a></div></div>
+<div class="gal" id="gal"></div>
+</div></section>
+
+<section id="reviews" class="soft"><div class="wrap">
+<div class="head rv"><h2>Отзывы пациентов</h2><p class="lead">Из открытых отзывов в 2GIS о клинике и кабинете УЗИ.</p></div>
+<div class="revs">
+<article class="rev tilt rv"><q>Всем советую, хорошие врачи</q><footer>Элима Эржанова · 2GIS, ГоМед+</footer></article>
+<article class="rev tilt rv"><q>Отличный врач, профессионал своего дела</q><footer>Гулнарида Жалилова · 2GIS, dr.Sultanov</footer></article>
+<article class="rev tilt rv"><p>Пациенты отдельно отмечают гинеколога Айгерим Замирбековну, эндокринолога Наргизу Жакшылыкову и психотерапевта Искендера Байбосунова.</p><footer>Краткий пересказ отзывов о ГоМед+</footer></article>
+</div>
+<div class="cta"><a class="btn ghost" target="_blank" rel="noopener" href="https://2gis.kg/bishkek/firm/70000001115916345/tab/reviews">Все отзывы о ГоМед+ ↗</a><a class="btn ghost" target="_blank" rel="noopener" href="https://2gis.kg/bishkek/firm/70000001039799603/tab/reviews">Отзывы об УЗИ ↗</a></div>
+</div></section>
+
+<section id="instagram" class="ig"><div class="wrap split">
+<div class="rv"><h2>Врач УЗИ<br>в Instagram</h2><p class="lead">Страница доктора @uzi_dr.sultanov.</p>
+<a class="btn igbtn" target="_blank" rel="noopener" href="https://www.instagram.com/uzi_dr.sultanov">Перейти в Instagram ↗</a></div>
+<div class="phone rv tilt">
+<div class="prof"><div class="ring"><b>УЗИ</b></div><div><h3>uzi_dr.sultanov</h3><small>Врач УЗИ · Бишкек</small></div></div>
+<div class="posts" id="posts"></div>
+</div>
+</div></section>
+
+<section id="contacts" class="soft"><div class="wrap">
+<div class="head rv"><h2>Контакты</h2></div>
+<div class="split" style="gap:22px;align-items:stretch">
+<div class="info">
+<div><small>Адрес</small><strong>Бишкек, ул. Жусупа Абдрахманова, 338, 1 этаж</strong></div>
+<a href="tel:+996550111323"><small>Телефон клиники</small><strong>+996 550 111 323</strong></a>
+<a href="tel:+996558399218"><small>Кабинет УЗИ dr.Sultanov</small><strong>+996 558 399 218</strong></a>
+<div><small>График работы</small><strong>Ежедневно, 08:30–19:00</strong></div>
+<a class="btn primary" style="background:#149c52;border-radius:99px;padding:0;display:flex" target="_blank" rel="noopener" href="https://wa.me/996706333539?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%93%D0%BE%D0%9C%D0%B5%D0%B4%2B">Написать в WhatsApp</a>
+<a class="btn ghost" style="padding:0;display:flex" target="_blank" rel="noopener" href="https://2gis.kg/bishkek/geo/70000001115916345">Построить маршрут в 2GIS ↗</a>
+<a class="btn ghost" style="padding:0;display:flex" target="_blank" rel="noopener" href="https://wa.me/c/996706333539">Каталог в WhatsApp ↗</a>
+</div>
+<div class="map"><iframe id="map" title="ГоМед+ на карте 2GIS" loading="lazy"></iframe></div>
+</div></div></section>
+</main>
+
+<footer class="site"><div class="wrap"><p><b style="color:#fff">ГоМед+</b> · Бишкек, ул. Жусупа Абдрахманова, 338</p><p>Имеются противопоказания. Необходима консультация специалиста.</p><p>© <span id="year">2026</span> ГоМед+</p></div></footer>
+
+<div class="dock glass"><a class="btn ghost" href="tel:+996550111323">Позвонить</a><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/996706333539">WhatsApp</a><button class="btn primary" data-book>Записаться</button></div>
+
+<dialog id="book"><button class="x" data-close aria-label="Закрыть">✕</button>
+<form class="form" id="form">
+<h3>Запись на приём</h3>
+<label>Ваше имя<input name="n" required autocomplete="name"></label>
+<label>Услуга<select name="s" id="sel"></select></label>
+<label>Дата<input name="d" type="date" id="date" required></label>
+<fieldset class="times"><legend>Время</legend><div class="slots" id="slots"></div><p class="hint" id="hint" role="status"></p></fieldset>
+<label>Ваш телефон<input name="p" type="tel" required autocomplete="tel" placeholder="+996"></label>
+<button class="btn primary" type="submit">Отправить в WhatsApp</button>
+<a class="btn ghost" id="call" href="tel:+996550111323">Позвонить</a>
+<small class="fine">Нажмите «Отправить» в WhatsApp. Запись действует после подтверждения администратора.</small>
+</form></dialog>
+<dialog id="light"><button class="x" data-close aria-label="Закрыть">✕</button><img id="big" alt=""></dialog>
+
+<script>
+/* ===== РЕДАКТИРУЕМЫЕ ДАННЫЕ =====
+   Цена: число в сомах или null («Уточняйте стоимость»).
+   Фото: номер снимка Pexels ИЛИ путь к своему файлу, например "photos/reception.jpg". */
+const PHONE="996550111323",WA="996706333539";
+const SERVICES=[
+ ["УЗИ-диагностика","Органы, суставы, сосуды и мягкие ткани.","7108420","УЗИ"],
+ ["УЗИ при беременности","Определение беременности, скрининг, допплерометрия.","7088833","УЗИ при беременности"],
+ ["Гинекология","Консультация и наблюдение женского здоровья.","7089329","Гинеколог"],
+ ["Эндокринология","Гормоны, щитовидная железа, обмен веществ.","7088498","Эндокринолог"],
+ ["Терапия","Первичный приём и направление к специалисту.","5215022","Терапевт"],
+ ["Детские врачи","В том числе детский невролог.","7659565","Детский невролог"]
+];
+const PRICES=[
+ ["УЗИ","Определение беременности",700],["УЗИ","Скрининг плода",1400],["УЗИ","Допплерометрия плода",1500],
+ ["УЗИ","УЗИ щитовидной железы",800],["УЗИ","УЗИ почек",800],["УЗИ","УЗИ предстательной железы",900],
+ ["УЗИ","УЗИ печени и желчного пузыря",800],["УЗИ","УЗИ поджелудочной железы",700],["УЗИ","УЗИ селезёнки",700],
+ ["УЗИ","УЗИ коленного сустава (1 сустав)",800],["УЗИ","УЗИ мягких тканей (1 зона)",700],
+ ["УЗИ","УЗИ сосудов нижних конечностей",null],["УЗИ","УЗИ молочных желёз",null],["УЗИ","УЗИ органов малого таза",null],
+ ["Консультации","Приём эндокринолога",1500,"от "],["Консультации","Приём гинеколога",null],["Консультации","Приём терапевта",null],
+ ["Консультации","Приём детского невролога",null],["Консультации","Приём психотерапевта",null],
+ ["Другое","Выезд врача на дом",null]
+];
+/* photo: путь к фото врача, например "photos/sultanov.jpg" */
+const DOCTORS=[
+ {name:"Султанов Абдылбакы Абдырахманович",role:"Врач УЗИ, высшая категория",exp:"Стаж 26 лет",photo:"",book:"УЗИ"},
+ {name:"Жакшылыкова Наргиза Жакшылыковна",role:"Эндокринолог",exp:"Стаж 5 лет",photo:"",book:"Эндокринолог"},
+ {name:"Айгерим Замирбековна",role:"Гинеколог",exp:"Стаж уточняется",photo:"",book:"Гинеколог"},
+ {name:"Байбосунов Искендер",role:"Психотерапевт",exp:"Стаж уточняется",photo:"",book:"Психотерапевт"}
+];
+const GALLERY=[["7108325","Ресепшен"],["7089040","УЗИ-аппарат"],["7108284","Зона администратора"],["7089045","Кабинет УЗИ"],["7108425","Диагностика"],["33812025","Зона ожидания"]];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+document.documentElement.classList.add("js");
+const src=(id,w=800)=>/^\d+$/.test(id)?`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`:id;
+const img=(id,alt,w)=>`<img src="${src(id,w)}" alt="${alt}" loading="lazy">`;
+document.addEventListener("error",e=>{if(e.target.tagName==="IMG"){e.target.parentElement.classList.add("ph");e.target.style.visibility="hidden"}},true);
+$$("[data-img]").forEach(i=>i.src=src(i.dataset.img,i.dataset.w));
+
+$("#svc").innerHTML=SERVICES.map(([t,d,p,b])=>`<article class="card tilt rv"><div class="img ph">${img(p,t)}</div><div class="body"><h3>${t}</h3><p>${d}</p><button class="link" data-book="${b}">Записаться →</button></div></article>`).join("");
+$("#docs").innerHTML=DOCTORS.map(d=>`<article class="doc tilt rv"><div class="ava">${d.photo?`<img src="${d.photo}" alt="${d.name}">`:d.name.split(" ").slice(0,2).map(w=>w[0]).join("")}</div><h3>${d.name}</h3><p class="role">${d.role}</p><p>${d.exp}</p><button class="link" data-book="${d.book}">Записаться →</button></article>`).join("");
+$("#gal").innerHTML=GALLERY.map(([p,t])=>`<button class="ph rv" data-big="${src(p,1600)}" data-alt="${t}">${img(p,t,900)}<span>${t}</span></button>`).join("");
+$("#posts").innerHTML=[["7108420","УЗИ органов"],["7089045","Беременность"],["7089394","Снимки"],["7089040","Аппарат"],["7088497","Приём"],["7088833","Консультация"]].map(([p,t])=>`<a class="ph" target="_blank" rel="noopener" href="https://www.instagram.com/uzi_dr.sultanov">${img(p,t,300)}<span>${t}</span></a>`).join("");
+
+let cat="Все";
+const fmt=n=>n.toLocaleString("ru-RU");
+function prices(){
+ const q=$("#q").value.trim().toLowerCase().replace(/ё/g,"е");
+ const list=PRICES.filter(p=>(cat==="Все"||p[0]===cat)&&p[1].toLowerCase().replace(/ё/g,"е").includes(q));
+ $("#plist").innerHTML=list.length?list.map(([c,n,v,pre=""])=>`<div class="row"><div>${n}<small>${c}</small></div><div class="price${v?"":" ask"}">${v?pre+fmt(v)+" сом":"Уточняйте стоимость"}</div><button class="mini" data-book="${n}">Записаться</button></div>`).join(""):`<div class="row">Ничего не найдено. Позвоните нам: +996 550 111 323</div>`;
+}
+$("#tabs").innerHTML=["Все","УЗИ","Консультации","Другое"].map(c=>`<button class="${c===cat?"on":""}">${c}</button>`).join("");
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.textContent;$$("#tabs button").forEach(x=>x.classList.toggle("on",x===b));prices()};
+$("#q").oninput=prices;prices();
+
+const opts=[...new Set(["Консультация","УЗИ","УЗИ при беременности","Комплексное УЗИ","Гинеколог","Эндокринолог","Терапевт","Детский невролог","Психотерапевт",...PRICES.map(p=>p[1])])];
+$("#sel").innerHTML=opts.map(o=>`<option>${o}</option>`).join("");
+const isUzi=s=>/УЗИ|Скрининг|Доппл|беременности/.test(s);
+function setCall(){const u=isUzi($("#sel").value);$("#call").href="tel:+"+(u?"996558399218":PHONE);$("#call").textContent=u?"Позвонить в кабинет УЗИ":"Позвонить в клинику"}
+$("#sel").onchange=setCall;
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-book]");
+ if(b){if(b.dataset.book)$("#sel").value=b.dataset.book;setCall();openDate();$("#book").showModal()}
+ const g=e.target.closest("[data-big]");
+ if(g){$("#big").src=g.dataset.big;$("#big").alt=g.dataset.alt;$("#light").showModal()}
+ if(e.target.closest("[data-close]")||e.target.tagName==="DIALOG")e.target.closest("dialog").close();
+ if(e.target.id==="burger")$("#nav").classList.toggle("open");else if(e.target.closest(".menu a"))$("#nav").classList.remove("open");
+});
+const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Bishkek"});
+$("#date").min=today;
+/* Слоты: с 08:30 до 18:30, шаг 30 минут. Прошедшее сегодня время недоступно. */
+const STEP=30,OPEN=510,CLOSE=1140;
+const nowMin=()=>{const [h,m]=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Bishkek"}).split(":").map(Number);return h*60+m};
+const dayNow=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Bishkek"});
+function slots(){
+ const d=$("#date").value,td=dayNow(),keep=$("#slots input:checked")?.value;let html="",free=0;
+ for(let t=OPEN;t<CLOSE;t+=STEP){const v=String(t/60|0).padStart(2,"0")+":"+String(t%60).padStart(2,"0"),off=d<td||(d===td&&t<=nowMin());if(!off)free++;
+  html+=`<label><input type="radio" name="t" value="${v}" required${off?" disabled":""}${!off&&v===keep?" checked":""}><span>${v}</span></label>`}
+ $("#slots").innerHTML=html;$("#hint").textContent=free?"":"На эту дату свободного времени нет, выберите другую.";
+}
+function openDate(){const i=$("#date");i.min=dayNow();if(!i.value||i.value<i.min){const n=new Date(dayNow()+"T12:00:00Z");if(nowMin()>=CLOSE-STEP)n.setUTCDate(n.getUTCDate()+1);i.value=n.toISOString().slice(0,10)}slots()}
+$("#date").onchange=slots;$("#year").textContent=today.slice(0,4);
+$("#form").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),d=f.get("d"),tm=f.get("t"),td=dayNow();
+ if(!tm||d<td||(d===td&&+tm.slice(0,2)*60+ +tm.slice(3)<=nowMin())){slots();$("#hint").textContent="Выберите доступное время.";return}
+ const t=`Здравствуйте! Хочу записаться в ГоМед+.\nИмя: ${f.get("n")}\nУслуга: ${f.get("s")}\nДата: ${d.split("-").reverse().join(".")}\nВремя: ${tm}\nТелефон: ${f.get("p")}`;
+ const url=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+ if(!window.open(url,"_blank"))location.href=url;$("#book").close()};
+
+(function status(){const [h,m]=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Bishkek"}).split(":").map(Number),t=h*60+m,o=t>=510&&t<1140;
+ $("#status").classList.toggle("open",o);$("#status span").textContent=o?"Сейчас открыто · до 19:00":"Сейчас закрыто · открываемся в 08:30";setTimeout(status,60000)})();
+
+$("#map").src="https://widgets.2gis.com/widget?type=firmsonmap&options="+encodeURIComponent(JSON.stringify({pos:{lat:42.873233,lon:74.610505,zoom:16},opt:{city:"bishkek"},org:"70000001115916345"}));
+
+addEventListener("scroll",()=>$("#nav").classList.toggle("on",scrollY>10),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const el=x.target;el.classList.add("in");io.unobserve(el);setTimeout(()=>el.classList.remove("rv","in"),900)}}),{threshold:.08});
+$$(".rv").forEach(el=>io.observe(el));
+
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(!calm&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+ $$(".tilt").forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${-y*6}deg) rotateY(${x*6}deg) translateY(-4px)`};c.onpointerleave=()=>c.style.transform=""});
+ const h=$(".hero");h.onpointermove=e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$("#scene").style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`};h.onpointerleave=()=>$("#scene").style.transform="";
+}else if(!calm){
+ addEventListener("scroll",()=>{if(scrollY<900)$("#scene").style.transform=`rotateX(${Math.min(scrollY/60,7)}deg)`},{passive:true});
+}
+
+/* 3D-волны УЗИ: веерные дуги из точек */
+(function(){const c=$("#sonar"),x=c.getContext("2d");let w,h,vis=true;
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2);w=c.offsetWidth;h=c.offsetHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)};
+ size();addEventListener("resize",size);
+ function draw(t){x.clearRect(0,0,w,h);const R=Math.max(w,h)*.9;
+  for(let i=0;i<9;i++){const p=(i/9+t/16000)%1,r=40+p*R;
+   for(let j=0;j<=60;j++){const a=Math.PI*(.18+.64*j/60),z=Math.sin(j*.35+t/900+i)*9;
+    x.fillStyle=`rgba(18,150,170,${(1-p)*.3})`;x.beginPath();x.arc(w*.72+Math.cos(a)*r,-60+Math.sin(a)*r*.82+z,1.1+p*1.4,0,7);x.fill()}}}
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+ if(calm)draw(4000);else(function loop(t){if(vis)draw(t);requestAnimationFrame(loop)})(0);
+})();
+</script>
+</body>
+</html>
